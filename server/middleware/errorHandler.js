@@ -2,15 +2,17 @@ export function requireValue(condition, message, status = 400) {
   if (!condition) throw Object.assign(new Error(message), { status, expose: true });
 }
 export function numberId(value, label = 'ID') {
-  const n = Number(value);
+  const n = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value;
   requireValue(
-    ['string', 'number'].includes(typeof value) && Number.isSafeInteger(n) && n > 0,
+    Number.isSafeInteger(n) && n > 0,
     'Invalid ' + label + '.',
   );
   return n;
 }
 export function textField(value, label, max, min = 1) {
-  const text = typeof value === 'string' ? value.trim() : '';
+  if (value === undefined && min === 0) return '';
+  requireValue(typeof value === 'string', label + ' must be text.');
+  const text = value.trim();
   requireValue(
     text.length >= min && text.length <= max,
     `${label} must have ${min} to ${max} characters.`,

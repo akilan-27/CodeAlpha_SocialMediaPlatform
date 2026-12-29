@@ -1,7 +1,8 @@
 const topics = ['Projects', 'Design', 'Data', 'Backend', 'General'];
 let tab = params.get('tab') || 'explore';
 const query = params.get('q')?.trim() || '';
-let displayed = 0,
+let feedVersion = 0,
+  displayed = 0,
   previewUrl,
   peopleVersion = 0;
 function ago(date) {
@@ -59,8 +60,10 @@ function drawPage(data, append = false) {
     $('#feed').innerHTML = '';
     displayed = 0;
   }
+  // New posts can shift an offset page while the reader is browsing.
+  const fresh = data.posts.filter((post) => !$('#post-' + post.id));
   displayed += data.posts.length;
-  $('#feed').insertAdjacentHTML('beforeend', data.posts.map(card).join(''));
+  $('#feed').insertAdjacentHTML('beforeend', fresh.map(card).join(''));
   $('#more').hidden = !data.hasMore;
   if (!displayed)
     $('#feed').innerHTML =
@@ -70,12 +73,14 @@ function timeline() {
   return '<section id="feed" aria-live="polite" class="stack"><div class="empty">Loading posts…</div></section><button data-act="more" class="secondary" id="more" hidden>Load more</button>';
 }
 async function loadPage(append = false) {
+  const version = ++feedVersion;
   const offset = append ? displayed : 0;
   const url =
     page === 'profile'
       ? 'users/' + encodeURIComponent(params.get('u')) + '?offset=' + offset
       : 'posts?' + new URLSearchParams({ offset, tab, q: query });
-  drawPage(await api(url), append);
+  const data = await api(url);
+  if (version === feedVersion) drawPage(data, append);
 }
 async function discussion(n) {
   const { comments } = await api('posts/' + n + '/comments');

@@ -111,7 +111,7 @@ The feed accepts `tab=explore`, `tab=following` or `tab=saved`. Use `q` for text
 
 ## Verification
 
-`npm test` starts an HTTP server on an available local port and runs ten tests. These cover repeatable seeding, page and asset loading, login, session revocation, profile edits, feed pagination, follow lists, ownership rules, bookmark privacy, photo processing and invalid uploads. The test database is removed on completion.
+`npm test` starts an HTTP server on an available local port and runs eleven tests. These cover repeatable seeding, page and asset loading, login, session revocation, profile edits, feed pagination, follow lists, ownership rules, bookmark privacy, photo processing and invalid uploads. The test database is removed on completion.
 
 ## Two-minute LinkedIn video walkthrough script
 

@@ -11,7 +11,7 @@ export function feed(
   requireValue(['explore', 'following', 'saved'].includes(tab), 'Unknown feed.');
   requireValue(tab === 'explore' || viewer, 'Log in to see that feed.', 401);
   limit = numberId(limit, 'limit');
-  offset = Number(offset);
+  if (typeof offset === 'string' && /^\d+$/.test(offset)) offset = Number(offset);
   requireValue(
     limit <= 50 && Number.isSafeInteger(offset) && offset >= 0 && offset <= 1000000,
     'Invalid pagination.',

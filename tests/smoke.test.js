@@ -1,5 +1,6 @@
 import { test, before, after } from 'node:test';
 import { once } from 'node:events';
+import { numberId, textField } from '../server/middleware/errorHandler.js';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -201,6 +202,8 @@ test('explore pagination, search and limits', async () => {
   assert.equal(b.hasMore, false);
   assert.ok((await c('posts?q=keyboard')).posts.length > 0);
   await c('posts?limit=51', 'GET', undefined, 400);
+  await c('posts?offset=1e1', 'GET', undefined, 400);
+  await c('posts?q=a&q=b', 'GET', undefined, 400);
   await c('posts?offset=-1', 'GET', undefined, 400);
 });
 test('multipart upload, WebP conversion, public image and cleanup on post deletion', async () => {
@@ -238,4 +241,16 @@ test('invalid attachments and 3 MB limit', async () => {
     await c('posts', 'POST', form, status);
   }
   assert.deepEqual(db.pragma('foreign_key_check'), []);
+});
+
+test('reject ambiguous IDs and malformed optional text without losing omitted defaults', () => {
+  for (const value of ['1e1', '0x10', '1.0', [1], true, {}, 0, -1]) {
+    assert.throws(() => numberId(value), { status: 400 });
+  }
+  assert.equal(numberId('12'), 12);
+  assert.equal(textField(undefined, 'Note', 80, 0), '');
+  assert.equal(textField('  ok  ', 'Note', 80, 0), 'ok');
+  for (const value of [[], {}, false, 0, null]) {
+    assert.throws(() => textField(value, 'Note', 80, 0), { status: 400 });
+  }
 });
