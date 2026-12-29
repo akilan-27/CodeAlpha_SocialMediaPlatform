@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Developer feed · Orbit</title>
+    <meta
+      name="description"
+      content="Follow developers, share project updates and discuss ideas on Orbit."
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/feed.js"></script>
+  </head>
+  <body data-page="index">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="shell row spread" id="bar"></div></header>
+    <div class="shell layout">
+      <main class="stack" id="main">
+        <div class="empty" role="status">Loading developer feed…</div>
+        <noscript>Enable JavaScript to use Orbit.</noscript>
+      </main>
+      <aside class="stack">
+        <section class="panel stack">
+          <h2>Who to follow</h2>
+          <label class="row search"
+            ><svg width="18" height="18" aria-hidden="true"><use href="/icons.svg#search" /></svg>
+            <input
+              type="search"
+              id="people-search"
+              placeholder="Search people"
+              maxlength="80"
+              aria-label="Search people"
+          /></label>
+          <div id="suggestions" class="stack" aria-live="polite"></div>
+        </section>
+        <section class="panel stack">
+          <h2>Explore topics</h2>
+          <div id="topics" class="row wrap"></div>
+        </section>
+      </aside>
+    </div>
+    <dialog aria-labelledby="dialog-title"></dialog>
+    <div role="status" id="toast"></div>
+  </body>
+</html>

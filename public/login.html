@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign in · Orbit</title>
+    <meta
+      name="description"
+      content="Follow developers, share project updates and discuss ideas on Orbit."
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/auth.js"></script>
+  </head>
+  <body data-page="login">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="shell row spread" id="bar"></div></header>
+    <div class="shell layout">
+      <main class="stack" id="main">
+        <div class="empty" role="status">Loading sign in…</div>
+        <noscript>Enable JavaScript to use Orbit.</noscript>
+      </main>
+    </div>
+    <dialog aria-labelledby="dialog-title"></dialog>
+    <div role="status" id="toast"></div>
+  </body>
+</html>
