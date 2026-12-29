@@ -113,15 +113,4 @@ The feed accepts `tab=explore`, `tab=following` or `tab=saved`. Use `q` for text
 
 `npm test` starts an HTTP server on an available local port and runs eleven tests. These cover repeatable seeding, page and asset loading, login, session revocation, profile edits, feed pagination, follow lists, ownership rules, bookmark privacy, photo processing and invalid uploads. The test database is removed on completion.
 
-## Two-minute LinkedIn video walkthrough script
-
-| Time | On screen | Suggested narration |
-| --- | --- | --- |
-| 0:00–0:15 | Explore feed | “This is Orbit, my second full-stack project for CodeAlpha. It’s a community where developers can share updates, ask questions and follow projects they care about.” |
-| 0:15–0:35 | Sign in, open a profile and edit the bio | “I can sign in with a username or an email. Every member has a profile that shows their bio, posts and follow lists. I’ll edit the bio and change the colour behind my initials.” |
-| 0:35–0:55 | Publish an update | “I’ll post a short project update and attach an image. The preview shows the selected file. The server checks its size and format and saves a smaller WebP version.” |
-| 0:55–1:15 | Search for a person, follow them and switch tabs | “Explore shows the whole community. Following shows posts from developers I follow. The search box helps me find a person, and their profile shows who else follows them.” |
-| 1:15–1:35 | Like, comment, bookmark and remove a reply | “I can like an update, leave a comment and save it privately. Replies open directly under a post. I can delete my own replies, and the server checks authorship before removing anything.” |
-| 1:35–2:00 | Open the schema, tests and repository | “The frontend uses HTML, CSS and JavaScript. Express handles the API and SQLite stores relationships between users and posts. The tests cover login, privacy, image uploads and more. The source code and demo accounts are in my CodeAlpha_SocialMediaPlatform repository.” |
-
 Tag **@CodeAlpha** and include the [public GitHub link](https://github.com/akilan-27/CodeAlpha_SocialMediaPlatform) in the post. Keep passwords and private files out of the recording.
